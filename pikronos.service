@@ -1,0 +1,16 @@
+[Unit]
+Description=PiKronos paper trading bot
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/PiKronos
+EnvironmentFile=-/home/pi/PiKronos/.env
+ExecStart=/home/pi/PiKronos/.venv/bin/python /home/pi/PiKronos/main.py
+Restart=on-failure
+RestartSec=10
+KillSignal=SIGINT
+TimeoutStopSec=30
+[Install]
+WantedBy=multi-user.target

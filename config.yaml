@@ -1,0 +1,42 @@
+app: {timezone: America/New_York, log_level: INFO, database: data/pikronos.sqlite3, log_file: logs/pikronos.log}
+market:
+  symbols: [AAPL, MSFT, NVDA, AMZN, GOOGL, META, JPM, XOM, COST, WMT]
+  bar_minutes: 5
+  context_bars: 256
+  max_context_bars: 512
+  forecast_horizon_bars: 3
+  history_days: 10
+  feed: iex
+  poll_seconds: 30
+  regular_open: "09:30"
+  regular_close: "16:00"
+  flatten_time: "15:55"
+model:
+  model_id: NeoQuasar/Kronos-small
+  tokenizer_id: NeoQuasar/Kronos-Tokenizer-base
+  sample_count: 1
+  max_inference_fraction: 0.50
+  remote_enabled: false
+  remote_url: http://127.0.0.1:8000
+strategy: {min_predicted_return: 0.003, estimated_round_trip_cost: 0.0015, allow_short: false, stop_loss_pct: 0.015, take_profit_pct: 0.03}
+risk:
+  paper_only: true
+  max_position_usd: 500
+  max_total_exposure_usd: 2500
+  max_trades_per_day: 10
+  daily_loss_cap_usd: 100
+  flatten_at_close: true
+  flatten_on_shutdown: false
+display:
+  enabled: true
+  spi_port: 0
+  spi_device: 0
+  spi_mode: 3
+  spi_speed_hz: 24000000
+  rotation: 0
+  backlight_mode: pwm
+  backlight_brightness: 0.75
+  dim_after_seconds: 60
+  sleep_after_seconds: 300
+buttons: {enabled: true, button_a_gpio: 5, button_b_gpio: 6, debounce_seconds: 0.05, long_press_seconds: 0.8}
+remote_server: {host: 0.0.0.0, port: 8000}
